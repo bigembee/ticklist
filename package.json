@@ -1,0 +1,14 @@
+{
+  "name": "ticklist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A to-do list web app with user accounts, built with vanilla JavaScript and Supabase.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/make-config.mjs && node scripts/dev.mjs",
+    "build": "node scripts/make-config.mjs"
+  }
+}

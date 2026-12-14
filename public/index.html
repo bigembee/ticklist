@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ticklist</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" id="topbar" hidden>
+    <a href="#/" class="brand">Ticklist</a>
+    <div class="account">
+      <span id="user-email" class="user-email"></span>
+      <button type="button" id="logout-btn" class="btn btn-quiet">Log out</button>
+    </div>
+  </header>
+
+  <main id="main" class="sheet" tabindex="-1">
+    <p id="loading" class="muted">Loading…</p>
+
+    <!-- Log in / sign up -->
+    <section id="auth-view" class="view" hidden>
+      <p class="brand brand-large">Ticklist</p>
+      <h1 id="auth-title">Log in</h1>
+      <p id="auth-lede" class="muted">Welcome back. Your lists are waiting.</p>
+
+      <form id="auth-form" class="stack" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-hint">
+          <p id="password-hint" class="hint" hidden>At least 6 characters.</p>
+        </div>
+        <p id="auth-error" class="error" role="alert"></p>
+        <button type="submit" id="auth-submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+
+      <p id="auth-switch" class="switch"></p>
+    </section>
+
+    <!-- All lists -->
+    <section id="lists-view" class="view" hidden>
+      <h1>Your lists</h1>
+
+      <form id="new-list-form" class="add-form" novalidate>
+        <label for="new-list-input">New list</label>
+        <div class="add-row">
+          <input id="new-list-input" type="text" maxlength="100" autocomplete="off" placeholder="Groceries">
+          <button type="submit" class="btn btn-primary">Create list</button>
+        </div>
+      </form>
+      <p id="lists-error" class="error" role="alert"></p>
+
+      <ul id="lists" class="rows" aria-label="Your lists"></ul>
+      <p id="lists-empty" class="empty" hidden>No lists yet. Name your first one above.</p>
+    </section>
+
+    <!-- One list -->
+    <section id="list-view" class="view" hidden>
+      <a href="#/" class="back">&larr; All lists</a>
+
+      <div id="list-missing" hidden>
+        <h1>List not found</h1>
+        <p class="muted">It may have been deleted, or it belongs to someone else.</p>
+      </div>
+
+      <div id="list-body">
+        <div class="list-head">
+          <h1 id="list-title"></h1>
+          <form id="rename-list-form" class="inline-edit" hidden novalidate>
+            <label for="rename-list-input" class="visually-hidden">List name</label>
+            <input id="rename-list-input" type="text" maxlength="100" autocomplete="off">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="button" class="btn btn-quiet" data-action="cancel-rename">Cancel</button>
+          </form>
+          <div class="head-actions" id="list-actions">
+            <button type="button" class="btn btn-quiet" id="rename-list-btn">Rename</button>
+            <button type="button" class="btn btn-quiet btn-danger-text" id="delete-list-btn">Delete</button>
+          </div>
+        </div>
+        <p id="open-count" class="count" aria-live="polite"></p>
+
+        <form id="new-item-form" class="add-form" novalidate>
+          <label for="new-item-input">New item</label>
+          <div class="add-row">
+            <input id="new-item-input" type="text" maxlength="500" autocomplete="off" placeholder="Buy milk">
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+        </form>
+        <p id="items-error" class="error" role="alert"></p>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Show items">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="open" aria-pressed="false">Open</button>
+            <button type="button" class="filter" data-filter="done" aria-pressed="false">Done</button>
+          </div>
+          <button type="button" id="clear-done-btn" class="btn btn-quiet" hidden>Clear completed</button>
+        </div>
+
+        <ul id="items" class="rows items" aria-label="Items"></ul>
+        <p id="items-empty" class="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-message"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-quiet" autofocus>Cancel</button>
+        <button value="ok" class="btn btn-danger" id="confirm-ok">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
