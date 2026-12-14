@@ -2,9 +2,11 @@
 
 A to-do list web app with user accounts. Sign up, make lists, add items and tick them off; everything is saved on the server, so the same lists show up on any browser or device.
 
-**Live app:** _added after deployment_
+**Live app:** https://ticklist-one.vercel.app
 
-**Test account for judges:** _added after deployment_
+**Source code:** https://github.com/bigembee/ticklist
+
+**Test account for judges:** provided with the submission (it already has a list with a mix of done and open items).
 
 ## What was built
 
